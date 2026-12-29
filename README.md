@@ -15,7 +15,5 @@ Free, static practice site for the CPHQ exam: 125 original questions across the 
 Questions are original practice items, not taken from the real exam. Not affiliated with NAHQ.
 
 ## Free / locked questions
-- Questions 1–25 are open. Each further set of 25 (26–50, 51–75, 76–100, 101–125) needs its own access code, which students get from Dr. Farooq.
-- Settings are at the top of `app.js`: `FREE`, `BLOCK`, `CONTACT`, `CONTACT_URL` (e.g. your LinkedIn link) and `CODES`.
-- Codes are stored as fingerprints, not plain text. To change one: open the site, press F12 → Console, type `cphqHash("NEWCODE")`, and paste the 8-character result into `CODES` in the right position.
 - Each visitor's unlocked level is saved in their own browser. Nothing is sent anywhere.
+- All questions are free and open. There are no access codes.

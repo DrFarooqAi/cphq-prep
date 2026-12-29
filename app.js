@@ -17,17 +17,9 @@ Q.forEach(function(q,i){q.id=i+1;});
 var L="ABCDEFGH";
 var PASS=70, SEC_PER_Q=180*60/125;
 
-// ---------- unlock settings ----------
-var FREE=25;              // questions 1..25 are open to everyone
-var BLOCK=25;             // each code opens the next 25 questions
-var CONTACT="Dr. Farooq"; // who students ask for the code
-var CONTACT_URL="https://www.linkedin.com/in/dr-muhammadfarooq/";       // optional link shown in the lock message, e.g. your LinkedIn profile URL
-// One code per block, stored as a short fingerprint so it is not readable in the page.
-// To change a code: open the site, press F12 → Console, type  cphqHash("NEWCODE")  and paste the result here.
-var CODES=["038dda5f","fd26e828","03df4ece","fd18e212"]; // 26-50, 51-75, 76-100, 101-125
-function cphqHash(c){var x=5381;c=String(c).trim().toUpperCase();for(var i=0;i<c.length;i++){x=(Math.imul(x,33)^c.charCodeAt(i))>>>0;}return ("0000000"+x.toString(16)).slice(-8);}
-window.cphqHash=cphqHash;
-function openUpTo(){return Math.min(Q.length,FREE+level*BLOCK);}
+// ---------- all questions are open (no codes) ----------
+var FREE=Infinity, BLOCK=25, CONTACT="Dr. Farooq", CONTACT_URL="", CODES=[];
+function openUpTo(){return Q.length;}
 function isLocked(q){return q.id>openUpTo();}
 function lockHTML(x){
   var a=openUpTo()+1,b=Math.min(Q.length,a+BLOCK-1);
@@ -62,7 +54,7 @@ function domainOptions(sel,withAll){
 function fmt(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x;}
 
 function updStats(){
-$("stats").innerHTML='<span class="pill"><b>'+Q.length+'</b> original questions</span>'+'<span class="pill"><b>'+openUpTo()+'</b> unlocked</span>'+'<span class="pill"><b>7</b> exam domains</span><span class="pill">Pass mark <b>'+PASS+'%</b></span>';
+$("stats").innerHTML='<span class="pill"><b>'+Q.length+'</b> original questions</span>'+'<span class="pill"><b>All</b> questions free</span>'+'<span class="pill"><b>7</b> exam domains</span><span class="pill">Pass mark <b>'+PASS+'%</b></span>';
 }
 updStats();
 
